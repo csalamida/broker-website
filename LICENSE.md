@@ -2,9 +2,12 @@
 
 Copyright 2026 PageForge.
 
-**You may** use and change this template, free of charge, to make websites for your own real estate business, including your team's listings.
+**You may** use and change this template, free of charge, to:
 
-**You may not** sell, resell, repackage or share this template, or a changed copy of it, as a template or product of your own.
+- make websites for your own real estate business, including your team's listings
+- set up a website for a real estate client, and charge for your work. Your client may keep, use and change the finished website and its files.
+
+**You may not** sell, resell or repackage this template, or a changed copy of it, as a template or product of your own. To share it, send people the link to this page.
 
 **The sample homes, broker, portrait and signature** are for trying out the design. Replace them before you publish. Do not use them to advertise a property.
 

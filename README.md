@@ -16,6 +16,10 @@ You do not need to code. Open Claude Code, or another AI app that can edit files
 
 To see the sample first, open `website/index.html` from the downloaded folder.
 
+## Setting it up for a client?
+
+You can charge for your work. Get the details, photos and permission to advertise from your client, and have them check every page before you publish. Use their own hosting and form accounts, so the website stays theirs.
+
 ## What to have ready
 
 - Your name, PRC licence number, phone, email and a portrait
@@ -37,4 +41,4 @@ The sample homes, prices and broker are made up. The property photos and portrai
 
 ## Terms
 
-Free for your own real estate business. Please do not resell or repackage the template. Full terms are in [LICENSE.md](LICENSE.md).
+Free for your own real estate business. Freelancers may also set it up for a client and charge for the work. Please do not resell or repackage the template itself. Full terms are in [LICENSE.md](LICENSE.md).

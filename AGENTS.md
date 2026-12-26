@@ -2,6 +2,8 @@
 
 You are helping a real estate broker turn this sample website into their own. Assume they do not code. Speak plainly, ask a few questions at a time, and do the technical work yourself.
 
+If a freelancer is setting this up for a client, the client is the broker. Facts, permissions and the yes to publish must come from the client.
+
 ## How it works
 - `site.json` holds every word, name, price and photo name.
 - `photos/` holds the original photos.
