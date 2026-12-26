@@ -112,9 +112,12 @@ def rooms(n):
 
 def plan(h):
     name = h.get('floor_plan', '')
-    if not name.startswith('sample:'):
+    if not name.startswith(('sample:', 'plan:')):
         return None
-    d = json.loads((THEME / 'plans' / (name[7:] + '.json')).read_text(encoding='utf-8'))
+    drawn = THEME / 'plans' / (name.partition(':')[2] + '.json')
+    if not drawn.exists():
+        stop(f'No drawn plan for "{name}". Run: python3 tools/plans.py')
+    d = json.loads(drawn.read_text(encoding='utf-8'))
     row = sum(f['grow'] for f in d['floors'][:2])
     for f in d['floors']:
         f['share'] = round(100 * f['grow'] / row, 3) - .001
@@ -127,8 +130,21 @@ walk = s['opening']['style'] == 'walkthrough'
 if not walk and not s['opening']['photo']:
     stop('opening.photo is empty. Name the best wide photo of the area or a home')
 
-route, art = [], ''
-if near.get('map') == 'punta-fuego':
+route, art, origin = [], '', None
+if near.get('map') == 'custom':
+    if not (THEME / 'custom-map.json').exists():
+        stop('Draw your map first: python3 tools/make_map.py')
+    made = json.loads(read('custom-map.json'))
+    if len(made['places']) != len(near['places']):
+        stop('The list of places changed. Run tools/make_map.py again')
+    route = [(f'p{n}', p['minutes'], p['name'], *xy) for n, (p, xy) in enumerate(zip(near['places'], made['places']))]
+    ox, oy = made['start']
+    origin = (round(ox / 12, 2), round(oy / 12, 2))
+    marks = f'<circle class="club" cx="{ox}" cy="{oy}" r="12"/>'
+    for n, (k, _, _, x, y) in enumerate(route):
+        marks += f'<g data-point="{k}" class="{"picked" if not n else ""}" transform="translate({x} {y})"><circle class="halo" r="15"/><circle class="place" r="9"/></g>'
+    art = read('custom-map.svg').replace('</svg>', marks + '</svg>')
+elif near.get('map') == 'punta-fuego':
     points = json.loads(read('map-points.json'))
     if sorted(p.get('map_point', '') for p in near['places']) != sorted(points):
         stop('the Punta Fuego map needs its own six places. For any other list, set nearby.map to ""')
@@ -149,15 +165,54 @@ if s.get('logo') == 'sample':
 elif s.get('logo'):
     logo = pic(s['logo'], '', '120px', early=True)
 
-scenes = []
+SAMPLE_WALK = {'day': 'sample-opening-day.webp', 'dusk': 'sample-opening-dusk.webp', 'doorway': 'sample-living-room.webp',
+               'view': 'sample-sofa-view.webp', 'last': 'fuego-point.webp', 'last_label': 'Fuego Point',
+               # where the walk goes in, as parts of the 16:9 exterior photo (0 to 1)
+               'door': {'x': .6695, 'y': .694, 'width': .117, 'height': .178},
+               # where the doorway photo sits on the exterior while approaching
+               'inset': {'left': .52734, 'top': .57292, 'width': .27344, 'height': .27344}}
+
+
+def sky(im):
+    """The walk needs sky above the exterior (a frame twice as tall as 16:9). Add it from the top of the photo."""
+    w = im.width
+    view = round(w * 9 / 16)
+    if im.height < view:
+        stop('The walk-through exterior photos must be 16:9 or taller')
+    if im.height >= 2 * view:
+        return im.crop((0, im.height - 2 * view, w, im.height))
+    out = Image.new('RGB', (w, 2 * view))
+    top = 2 * view - im.height
+    edge = im.crop((0, 0, w, max(2, im.height // 50))).resize((6, 1), Image.BOX).resize((w, 1), Image.BICUBIC)
+    out.paste(edge.resize((w, top)), (0, 0))
+    out.paste(im, (0, top))
+    fade = min(top, im.height // 8)
+    mask = Image.linear_gradient('L').resize((w, fade))
+    out.paste(Image.composite(im.crop((0, 0, w, fade)), edge.resize((w, fade)), mask), (0, top))
+    return out
+
+
+scenes, walking = [], None
 if walk:
-    for n in ['sample-opening-day.webp', 'sample-opening-dusk.webp', 'sample-living-room.webp', 'sample-sofa-view.webp', 'fuego-point.webp']:
-        full, light = OUT / 'img' / n, OUT / 'img' / n.replace('.webp', '-light.webp')
-        shutil.copyfile(PHOTOS / n, full)
-        if not light.exists() or light.stat().st_mtime < (PHOTOS / n).stat().st_mtime:
-            im = Image.open(full).convert('RGB')
+    walking = {**SAMPLE_WALK, **{k: v for k, v in s['opening'].get('walkthrough', {}).items() if v}}
+    for key in ['day', 'dusk', 'doorway', 'view', 'last']:
+        name = walking[key]
+        source = PHOTOS / name
+        if not source.is_file():
+            stop(f'opening.walkthrough.{key}: there is no photos/{name}')
+        outer = key in ('day', 'dusk')
+        made = f'walk-{key}.webp'
+        full, light = OUT / 'img' / made, OUT / 'img' / made.replace('.webp', '-light.webp')
+        im = ImageOps.exif_transpose(Image.open(source)).convert('RGB')
+        if outer:
+            im = sky(im)
+        im.thumbnail((3840, 4320), Image.LANCZOS)
+        im.save(full, quality=90, method=4)
+        if im.width > 2560:
             im.resize((2560, round(im.height * 2560 / im.width)), Image.LANCZOS).save(light, quality=84, method=4)
-        scenes.append('img/' + n)
+        else:
+            im.save(light, quality=84, method=4)
+        scenes.append('img/' + made)
 
 send = s['inquiries']
 address = send.get('form_address', '')
@@ -165,7 +220,7 @@ if address and urlparse(address).scheme != 'https':
     stop('inquiries.form_address must start with https://')
 if not s['demo'] and not address and not b.get('email'):
     stop('nobody would receive viewing requests. Add broker.email or inquiries.form_address')
-setup = dict(demo=s['demo'], address=address, extra=send.get('extra_fields', {}), email=b.get('email', ''), first=b['first_name'],
+setup = dict(walk=walking and {'door': walking['door'], 'inset': walking['inset']}, demo=s['demo'], address=address, extra=send.get('extra_fields', {}), email=b.get('email', ''), first=b['first_name'],
              reach=' or '.join(x for x in (b.get('phone'), b.get('email')) if x))
 connect = 'https://' + urlparse(address).netloc if address and not s['demo'] else "'none'"
 
@@ -175,7 +230,7 @@ kinds = list(dict.fromkeys(h['kind'] for h in homes))
 
 def page(home):
     after = homes[(homes.index(home) + 1) % len(homes)] if home and len(homes) > 1 else None
-    shared = dict(s=s, homes=homes, kinds=kinds, pic=pic, fit=fit, fitword=fitword, rooms=rooms, route=route, mapart=Markup(art), signature=signature, logo=logo,
+    shared = dict(s=s, homes=homes, kinds=kinds, pic=pic, fit=fit, fitword=fitword, rooms=rooms, route=route, mapart=Markup(art), origin=origin, walking=walking, signature=signature, logo=logo,
                   contacts=any(b.get(k) for k in ('prc_licence', 'phone', 'email', 'messenger')))
     # Credit a photo wherever it appears. Sample photos from Wikimedia must keep theirs.
     before = lambda text: [c for c in s.get('photo_credits', []) if slug(Path(c['photo']).stem) + '-' in text or c['photo'] in text]

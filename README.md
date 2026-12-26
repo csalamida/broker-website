@@ -20,6 +20,16 @@ To see the sample first, open `website/index.html` from the downloaded folder.
 
 You can charge for your work. Get the details, photos and permission to advertise from your client, and have them check every page before you publish. Use their own hosting and form accounts, so the website stays theirs.
 
+## Make it as full as the sample
+
+The kit includes what the sample uses. Ask your AI for any of these:
+
+- **The walk-through** from outside the home to its view, using five of your own pictures
+- **An illustrated map** of your own area, drawn from OpenStreetMap
+- **Floor plans** drawn from your own room measurements
+
+Or skip them and use one good photo, a list of nearby places and your own plan.
+
 ## What to have ready
 
 - Your name, PRC licence number, phone, email and a portrait

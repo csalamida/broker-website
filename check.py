@@ -45,7 +45,12 @@ for name, p in pages.items():
 sample = json.loads((HERE / 'theme/sample-content.json').read_text(encoding='utf-8'))
 b = s['broker']
 if s['demo']: todo.append('"demo" is still true, so the site says it is a concept and sends nothing')
-if s['opening']['style'] == 'walkthrough': todo.append('the opening still walks into the made-up sample house. Set opening.style to "photo"')
+if s['opening']['style'] == 'walkthrough':
+    walk = s['opening'].get('walkthrough', {})
+    if not all(walk.get(k) and not walk[k].startswith(('sample-', 'fuego-')) for k in ('day', 'dusk', 'doorway', 'view', 'last')):
+        todo.append('the walk-through still shows sample pictures. Use your own five in opening.walkthrough, or set opening.style to "photo"')
+    elif not (walk.get('door') and walk.get('inset')):
+        todo.append('set opening.walkthrough.door and inset to match your own exterior photo')
 if b.get('signature') == 'sample': todo.append("the signature is the sample broker's. Clear it or use a photo of the real one")
 if s.get('logo') == 'sample': todo.append('the logo is the sample one. Clear it or add the real one')
 if not b.get('prc_licence'): todo.append('broker.prc_licence is empty')

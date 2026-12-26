@@ -9,19 +9,20 @@ function size(){w=frame.clientWidth;h=frame.clientHeight;if(!w||!h)return;port=w
 function put(i,x,y,W,H,a=1){if(a<=0)return;g.globalAlpha=a;g.drawImage(images[i],x,y,W,H);g.globalAlpha=1}
 function fill(i,x,y,W,H,f=.5,v=.5){let im=images[i],k=Math.max(W/im.width,H/im.height);put(i,x+(W-im.width*k)*f,y+(H-im.height*k)*v,im.width*k,im.height*k)}
 function exterior(p){
+ const W_=window.setup.walk,D=W_.door,I=W_.inset;
  const dusk=S(p,.06,.255),a=S(p,.04,.34),z=S(p,.215,.655),r=w/h;
  const H0=Math.max(w*9/16,h*(port?.57:.66)),W0=H0*16/9;
  const H1=Math.max(w*9/16,h),W1=H1*16/9;
- const end=Math.min(7.4,Math.max(1.05*w/(.117*W1),h/(.178*H1)));
+ const end=Math.min(7.4,Math.max(1.05*w/(D.width*W1),h/(D.height*H1)));
  const H=mix(H0,H1,a)*Math.pow(end,z),W=H*16/9;
  const x0=(w-W0)*(port?.58:.5),y0=h-H0+Math.max(0,H0-.68*h)*.62;
- const cx=mix(x0+.6695*W0,(w-W1)*(port?.58:.5)+.6695*W1,a);
- const cy=mix(y0+.694*H0,(h-H1)*.45+.694*H1,a);
+ const cx=mix(x0+D.x*W0,(w-W1)*(port?.58:.5)+D.x*W1,a);
+ const cy=mix(y0+D.y*H0,(h-H1)*.45+D.y*H1,a);
  const k=H/H1,follow=clamp((1-1/Math.max(1,k))/(1-1/end));
- const x=Math.min(0,Math.max(w-W,mix(cx,w/2,follow)-.6695*W));
- const y=Math.min(H,Math.max(h-H,mix(cy,h/2,follow)-.694*H));
+ const x=Math.min(0,Math.max(w-W,mix(cx,w/2,follow)-D.x*W));
+ const y=Math.min(H,Math.max(h-H,mix(cy,h/2,follow)-D.y*H));
  if(dusk<1)put(0,x,y-H,W,2*H);put(1,x,y-H,W,2*H,dusk);
- put(2,x+.52734*W,y+.57292*H,.27344*W,.27344*H,S(k,1.12,1.72));
+ put(2,x+I.left*W,y+I.top*H,I.width*W,I.height*H,S(k,1.12,1.72));
 }
 function paint(progress){
  const p=calm.matches?(progress<.22?0:progress<.46?.23:progress<.78?.755:1):progress;

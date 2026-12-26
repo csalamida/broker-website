@@ -134,3 +134,8 @@
 .end p a{text-decoration:underline;text-underline-offset:3px}.photo-credits{margin-top:8px}.portrait h2{overflow-wrap:anywhere}
 @media(max-width:760px){.nearby,.about{grid-template-columns:minmax(0,1fr);gap:32px}.nearby h2{font-size:calc(17vw*var(--fit,1))}.gallery figure:nth-child(odd):not(:first-child){width:100%;justify-self:stretch}}
 .folio{padding-bottom:clamp(56px,7vw,150px)}.folio:has(>.note){padding-bottom:0}.about:not(:has(+.drawing)):not(:has(+.gallery)){padding-bottom:var(--g)}.drawing:not(:has(+.gallery)){padding-bottom:var(--g)}
+
+.carto .pond{fill:#264a5b;stroke:none}
+@media(min-width:1101px){.coast .carto.own svg{clip-path:inset(0 -100vw 0 0)}}
+.carto .pin.left{transform:translate(-100%,-50%);padding:0 19px 0 0;text-align:right}
+.carto .origin.own{color:#102e40;text-shadow:0 0 7px #eee7d7,0 0 4px #eee7d7}

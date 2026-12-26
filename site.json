@@ -21,6 +21,7 @@
   },
   "opening": {
     "style": "walkthrough",
+    "walkthrough": {"alt": "A villa at sunset, a view through its doors to the sea, then Fuego Point.", "again": "The peninsula"},
     "photo": "",
     "photo_phone": ""
   },

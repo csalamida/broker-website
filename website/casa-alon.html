@@ -135,6 +135,11 @@
 .end p a{text-decoration:underline;text-underline-offset:3px}.photo-credits{margin-top:8px}.portrait h2{overflow-wrap:anywhere}
 @media(max-width:760px){.nearby,.about{grid-template-columns:minmax(0,1fr);gap:32px}.nearby h2{font-size:calc(17vw*var(--fit,1))}.gallery figure:nth-child(odd):not(:first-child){width:100%;justify-self:stretch}}
 .folio{padding-bottom:clamp(56px,7vw,150px)}.folio:has(>.note){padding-bottom:0}.about:not(:has(+.drawing)):not(:has(+.gallery)){padding-bottom:var(--g)}.drawing:not(:has(+.gallery)){padding-bottom:var(--g)}
+
+.carto .pond{fill:#264a5b;stroke:none}
+@media(min-width:1101px){.coast .carto.own svg{clip-path:inset(0 -100vw 0 0)}}
+.carto .pin.left{transform:translate(-100%,-50%);padding:0 19px 0 0;text-align:right}
+.carto .origin.own{color:#102e40;text-shadow:0 0 7px #eee7d7,0 0 4px #eee7d7}
 </style></head>
 <body id="top" data-initial="casa-alon">
 <main id="page"><article class="property" data-house="casa-alon" id="detail-casa-alon">
@@ -173,7 +178,7 @@
 <div id="summary" hidden><p id="preview-text"></p><p class="note" id="outcome" role="status">Nothing was sent. No viewing has been booked.</p><button id="edit" class="line">Edit request</button><button data-close class="solid">Done</button></div></dialog>
 <dialog id="zoom" aria-label="Photo viewer"><button data-close aria-label="Close photo">×</button><div id="large"></div><div class="pager"><button id="prev" aria-label="Previous photo">←</button><p id="legend" aria-live="polite"></p><button id="next" aria-label="Next photo">→</button></div></dialog>
 <noscript>Enable JavaScript to book a viewing.</noscript>
-<script>window.setup={"address": "", "demo": true, "email": "", "extra": {}, "first": "Mara", "reach": ""};window.scenes=["img/sample-opening-day.webp", "img/sample-opening-dusk.webp", "img/sample-living-room.webp", "img/sample-sofa-view.webp", "img/fuego-point.webp"];const one=(s,root=document)=>root.querySelector(s),many=(s,root=document)=>Array.from(root.querySelectorAll(s));
+<script>window.setup={"address": "", "demo": true, "email": "", "extra": {}, "first": "Mara", "reach": "", "walk": {"door": {"height": 0.178, "width": 0.117, "x": 0.6695, "y": 0.694}, "inset": {"height": 0.27344, "left": 0.52734, "top": 0.57292, "width": 0.27344}}};window.scenes=["img/walk-day.webp", "img/walk-dusk.webp", "img/walk-doorway.webp", "img/walk-view.webp", "img/walk-last.webp"];const one=(s,root=document)=>root.querySelector(s),many=(s,root=document)=>Array.from(root.querySelectorAll(s));
 const single=!!window.pictures,reduce=matchMedia('(prefers-reduced-motion: reduce)'),page=one('#page');
 const present=id=>document.getElementById(id),form=one('#request'),booking=one('#viewing'),zoom=one('#zoom'),summary=one('#summary');
 const resolve=s=>s.replace(/@@([\w.-]+)@@/g,(_,key)=>window.pictures[key]);
@@ -275,19 +280,20 @@ function size(){w=frame.clientWidth;h=frame.clientHeight;if(!w||!h)return;port=w
 function put(i,x,y,W,H,a=1){if(a<=0)return;g.globalAlpha=a;g.drawImage(images[i],x,y,W,H);g.globalAlpha=1}
 function fill(i,x,y,W,H,f=.5,v=.5){let im=images[i],k=Math.max(W/im.width,H/im.height);put(i,x+(W-im.width*k)*f,y+(H-im.height*k)*v,im.width*k,im.height*k)}
 function exterior(p){
+ const W_=window.setup.walk,D=W_.door,I=W_.inset;
  const dusk=S(p,.06,.255),a=S(p,.04,.34),z=S(p,.215,.655),r=w/h;
  const H0=Math.max(w*9/16,h*(port?.57:.66)),W0=H0*16/9;
  const H1=Math.max(w*9/16,h),W1=H1*16/9;
- const end=Math.min(7.4,Math.max(1.05*w/(.117*W1),h/(.178*H1)));
+ const end=Math.min(7.4,Math.max(1.05*w/(D.width*W1),h/(D.height*H1)));
  const H=mix(H0,H1,a)*Math.pow(end,z),W=H*16/9;
  const x0=(w-W0)*(port?.58:.5),y0=h-H0+Math.max(0,H0-.68*h)*.62;
- const cx=mix(x0+.6695*W0,(w-W1)*(port?.58:.5)+.6695*W1,a);
- const cy=mix(y0+.694*H0,(h-H1)*.45+.694*H1,a);
+ const cx=mix(x0+D.x*W0,(w-W1)*(port?.58:.5)+D.x*W1,a);
+ const cy=mix(y0+D.y*H0,(h-H1)*.45+D.y*H1,a);
  const k=H/H1,follow=clamp((1-1/Math.max(1,k))/(1-1/end));
- const x=Math.min(0,Math.max(w-W,mix(cx,w/2,follow)-.6695*W));
- const y=Math.min(H,Math.max(h-H,mix(cy,h/2,follow)-.694*H));
+ const x=Math.min(0,Math.max(w-W,mix(cx,w/2,follow)-D.x*W));
+ const y=Math.min(H,Math.max(h-H,mix(cy,h/2,follow)-D.y*H));
  if(dusk<1)put(0,x,y-H,W,2*H);put(1,x,y-H,W,2*H,dusk);
- put(2,x+.52734*W,y+.57292*H,.27344*W,.27344*H,S(k,1.12,1.72));
+ put(2,x+I.left*W,y+I.top*H,I.width*W,I.height*H,S(k,1.12,1.72));
 }
 function paint(progress){
  const p=calm.matches?(progress<.22?0:progress<.46?.23:progress<.78?.755:1):progress;
