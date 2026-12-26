@@ -1,0 +1,230 @@
+{
+  "demo": true,
+  "site_name": "Villareal",
+  "logo": "sample",
+  "site_url": "",
+  "description": "Homes in Punta Fuego, Nasugbu, Batangas.",
+  "broker": {
+    "name": "Mara Villareal",
+    "first_name": "Mara",
+    "role": "Your broker in Punta Fuego",
+    "photo": "sample-broker.webp",
+    "signature": "sample",
+    "prc_licence": "",
+    "phone": "",
+    "email": "",
+    "messenger": ""
+  },
+  "area": {
+    "headline": "Punta Fuego",
+    "place": "Nasugbu, Batangas"
+  },
+  "opening": {
+    "style": "walkthrough",
+    "photo": "",
+    "photo_phone": ""
+  },
+  "area_photo": {
+    "photo": "punta-fuego-cove.webp",
+    "description": "Flowers and the coastline at Punta Fuego"
+  },
+  "inside": [
+    {
+      "photo": "sample-living-room.webp",
+      "description": "Glass doors open onto a softly lit living room",
+      "caption": "Living room at dusk"
+    },
+    {
+      "photo": "sample-sofa-view.webp",
+      "description": "A view of the water from the sofa",
+      "caption": "View from the sofa"
+    }
+  ],
+  "closing_photo": {
+    "photo": "punta-fuego-sunset.webp",
+    "description": "Sunset over the peninsula"
+  },
+  "nearby": {
+    "heading": "Nasugbu",
+    "starting_from": "Club Punta Fuego",
+    "map": "punta-fuego",
+    "places": [
+      {
+        "name": "Long Beach",
+        "minutes": 2,
+        "map_point": "cove"
+      },
+      {
+        "name": "Fuego Point",
+        "minutes": 3,
+        "map_point": "point"
+      },
+      {
+        "name": "Balaytigue Elementary School",
+        "minutes": 4,
+        "map_point": "school"
+      },
+      {
+        "name": "Maya-Maya Yacht Club",
+        "minutes": 10,
+        "map_point": "marina"
+      },
+      {
+        "name": "Nasugbu Public Market",
+        "minutes": 17,
+        "map_point": "market"
+      },
+      {
+        "name": "Apacible Memorial District Hospital",
+        "minutes": 21,
+        "map_point": "hospital"
+      }
+    ]
+  },
+  "inquiries": {
+    "form_address": "",
+    "extra_fields": {},
+    "privacy_note": "Your details are only used to arrange this viewing."
+  },
+  "homes": [
+    {
+      "name": "Casa Alon",
+      "kind": "Waterfront",
+      "bedrooms": 5,
+      "price": "₱86M",
+      "photo": "casa-alon.webp",
+      "photo_description": "The pool runs alongside the beach",
+      "photo_tall": "casa-alon-tall.webp",
+      "photo_phone": "casa-alon-phone.webp",
+      "gallery": [
+        {
+          "photo": "casa-alon.webp",
+          "caption": "The pool runs alongside the beach"
+        },
+        {
+          "photo": "casa-alon-phone.webp",
+          "caption": "From the front"
+        }
+      ],
+      "floor_plan": "sample:alon"
+    },
+    {
+      "name": "Timber House",
+      "kind": "Garden",
+      "bedrooms": 3,
+      "price": "₱42M",
+      "photo": "timber-house.webp",
+      "photo_description": "Timber screens above a stone entrance",
+      "photo_tall": "timber-house-tall.webp",
+      "gallery": [
+        {
+          "photo": "timber-house.webp",
+          "caption": "Timber screens above a stone entrance"
+        },
+        {
+          "photo": "timber-house-detail.webp",
+          "caption": "Garden entrance"
+        }
+      ],
+      "floor_plan": "sample:timber"
+    },
+    {
+      "name": "Casa Tanaw",
+      "kind": "Hillside",
+      "bedrooms": 4,
+      "price": "₱58M",
+      "photo": "casa-tanaw.webp",
+      "photo_description": "Stone steps climb to a terrace overlooking the bay",
+      "gallery": [
+        {
+          "photo": "casa-tanaw.webp",
+          "caption": "Stone steps climb to a terrace overlooking the bay"
+        },
+        {
+          "photo": "casa-tanaw-detail.webp",
+          "caption": "Steps to the terrace"
+        }
+      ],
+      "floor_plan": "sample:tanaw"
+    },
+    {
+      "name": "Punta Blanca",
+      "kind": "Waterfront",
+      "bedrooms": 4,
+      "price": "₱64M",
+      "photo": "punta-blanca.webp",
+      "photo_description": "Pale walls above a rocky shoreline",
+      "photo_tall": "punta-blanca-tall.webp",
+      "photo_phone": "punta-blanca-phone.webp",
+      "gallery": [
+        {
+          "photo": "punta-blanca.webp",
+          "caption": "Pale walls above a rocky shoreline"
+        },
+        {
+          "photo": "punta-blanca-phone.webp",
+          "caption": "From the front"
+        }
+      ],
+      "floor_plan": "sample:blanca"
+    },
+    {
+      "name": "The Acacia House",
+      "kind": "Garden",
+      "bedrooms": 4,
+      "price": "₱73M",
+      "photo": "acacia-house.webp",
+      "photo_description": "A spreading canopy shades the lawn",
+      "photo_tall": "acacia-house-tall.webp",
+      "gallery": [
+        {
+          "photo": "acacia-house.webp",
+          "caption": "A spreading canopy shades the lawn"
+        },
+        {
+          "photo": "acacia-house-detail.webp",
+          "caption": "Veranda at dusk"
+        }
+      ],
+      "floor_plan": "sample:acacia"
+    },
+    {
+      "name": "Ridge House",
+      "kind": "Hillside",
+      "bedrooms": 3,
+      "price": "₱49M",
+      "photo": "ridge-house.webp",
+      "photo_description": "A low roof follows the line of the ridge",
+      "photo_tall": "ridge-house-tall.webp",
+      "gallery": [
+        {
+          "photo": "ridge-house.webp",
+          "caption": "A low roof follows the line of the ridge"
+        },
+        {
+          "photo": "ridge-house-detail.webp",
+          "caption": "Stone colonnade"
+        }
+      ],
+      "floor_plan": "sample:ridge"
+    }
+  ],
+  "photo_credits": [
+    {
+      "photo": "fuego-point.webp",
+      "text": "Fuego Point by Jose Nicdao, CC BY 2.0",
+      "link": "https://commons.wikimedia.org/wiki/File:Punta_Fuego_Point_(3150247724).jpg"
+    },
+    {
+      "photo": "punta-fuego-cove.webp",
+      "text": "Punta Fuego View by Federico Pizano, CC BY 3.0",
+      "link": "https://commons.wikimedia.org/wiki/File:Punta_Fuego_View_-_panoramio.jpg"
+    },
+    {
+      "photo": "punta-fuego-sunset.webp",
+      "text": "Gloomy Sunset by Br1xxxx, CC BY-SA 3.0",
+      "link": "https://commons.wikimedia.org/wiki/File:Gloomy_Sunset.jpg"
+    }
+  ],
+  "pageforge_credit": true
+}

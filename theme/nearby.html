@@ -1,0 +1,11 @@
+{% if s.nearby.map=='punta-fuego' %}
+<section class="location coast" id="{{'nearby' if h else 'peninsula'}}" tabindex="-1" aria-label="The peninsula">
+<div class="sheet"><div class="legend"><h2 style="--fit:{{fit(s.nearby.heading,7)}}">{{s.nearby.heading}}</h2><p>Estimated drive times from <span class="from">{{s.nearby.starting_from}}</span> without traffic.</p></div>
+<div class="carto">{{mapart|safe}}<span class="origin">{{s.nearby.starting_from}}</span>
+{% for key,minutes,name,x,y in route %}<button class="pin" data-stop="{{key}}" data-name="{{name}}" data-time="{{minutes}}" style="--x:{{x/12}}%;--y:{{y/12}}%" aria-pressed="{{'true' if loop.first else 'false'}}">{{name}} <b>{{minutes}} min</b></button>{% endfor %}</div>
+<span class="compass" aria-hidden="true"><svg viewBox="0 0 20 44"><path fill="currentColor" d="M10 0 18 36 10 30 2 36Z"/><path fill="#245563" d="M10 5 16 33 10 29Z"/></svg>N</span>
+<p class="mapkey" aria-live="polite">{{route[0][2]}}, {{route[0][1]}} min</p><span class="attribution">© OpenStreetMap contributors</span></div></section>
+{% elif s.nearby.places %}
+<section class="marine near" id="{{'nearby' if h else 'peninsula'}}" tabindex="-1" aria-label="Nearby"><div class="wrap nearby"><div><h2 style="--fit:{{fit(s.nearby.heading,9)}}">{{s.nearby.heading}}</h2><p>Estimated drive times from {{s.nearby.starting_from}} without traffic.</p></div>
+<ul>{% for p in s.nearby.places %}<li><span>{{p.name}}</span><b>{{p.minutes}} min</b></li>{% endfor %}</ul></div></section>
+{% else %}<span id="{{'nearby' if h else 'peninsula'}}"></span>{% endif %}

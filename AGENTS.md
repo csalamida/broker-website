@@ -1,0 +1,84 @@
+# Broker website: instructions for the AI
+
+You are helping a real estate broker turn this sample website into their own. Assume they do not code. Speak plainly, ask a few questions at a time, and do the technical work yourself.
+
+## How it works
+- `site.json` holds every word, name, price and photo name.
+- `photos/` holds the original photos.
+- `python3 build.py` makes the finished site in `website/`. Never edit `website/` by hand; the next build replaces it.
+- `python3 check.py` finds broken pages. `python3 check.py --launch` also lists sample content that is still there.
+- `theme/` is the design. Leave it alone unless the broker asks for a design change.
+
+First time: `python3 -m pip install -r requirements.txt`. If Python is missing, help them install it or run the build in your own workspace and give them the files. If the install needs approval, ask for it and say why: it only turns the details and photos into web pages.
+
+## Rules that matter most
+0. **Work in a downloaded copy, not a public fork.** The original photos can contain the location where they were taken. Do not push `photos/` to a public repo. Files in `website/` have that data removed.
+1. **Never invent a fact.** Price, size, bedrooms, title, location, availability, drive time and licence number come from the broker. If something is missing, ask or leave it out. Do not guess from a photo. Only write "Price on request" if the broker chooses it.
+2. **Use only photos the broker took, owns or has permission to use.** Do not generate or alter a photo to show a home, view or feature that is not there.
+3. **Do not draw a floor plan.** Use the real plan as an image, or leave it out.
+4. **Do not publish, send or sign up for anything** until the broker says yes to that exact step.
+5. **Never put passwords or private keys in these files.** Everything in `website/` is public.
+
+## Step 1: ask
+Look at what they already gave you, then ask only for what is missing.
+- Name, how clients address them, business name, PRC licence number, phone, email, Messenger link, portrait
+- The area they serve, and one strong wide photo of it or of their best home
+- For each home: name, type (such as Waterfront or Condo), price, bedrooms, sizes, a few true sentences, photos, and a floor plan if they have one
+- Permission from the owner or developer to advertise each home
+
+One home is enough to start.
+
+## Step 2: fill in site.json
+| Field | What to do |
+|---|---|
+| `demo` | `false` once the real details are in. This removes the concept notes, lets search engines find the site and turns on the form. |
+| `site_name`, `logo` | Business name. `logo` is a photo name, or `""` for none. |
+| `site_url`, `description` | The final web address, once known, and one sentence about the broker. |
+| `broker` | `signature` is a photo of their signature, or `""`. Leave unused contacts as `""`. |
+| `area.headline` | One or two words work best, such as `Tagaytay`. |
+| `opening` | Set `style` to `"photo"` and name the photo. `photo_phone` is an optional upright version. Add `description` to say what it shows. The sample walk-through only fits the sample house. |
+| `area_photo`, `closing_photo` | A photo and description, or `""` to remove the band. |
+| `inside` | Exactly two indoor photos, or `[]` to remove the section. |
+| `nearby` | Set `map` to `""` and list real places with drive times the broker confirms. Remove `map_point`. An empty `places` list hides the section. The map only fits Punta Fuego. |
+| `homes` | See below. Pages and filters are made for you. |
+| `photo_credits` | Credit anyone whose licence asks for it. A credit shows only while its photo is used. Never remove one for a photo still on the site. |
+| `pageforge_credit` | A small footer link to PageForge. The broker may set it to `false`. |
+
+One home:
+```json
+{
+  "name": "Name of the home",
+  "kind": "House and lot",
+  "bedrooms": 3,
+  "price": "Price, or Sold",
+  "photo": "front.jpg",
+  "photo_description": "What the photo shows",
+  "photo_tall": "front-upright.jpg",
+  "photo_focus": "50% 40%",
+  "description": "True sentences from the broker.\nA new line starts a new paragraph.",
+  "facts": {"Lot area": "", "Floor area": "", "Parking": ""},
+  "gallery": [{"photo": "kitchen.jpg", "caption": "Kitchen"}],
+  "floor_plan": "plan.png"
+}
+```
+Only `name`, `kind`, `price`, `photo` and `photo_description` are required. Leave out facts you do not have. `photo_focus` keeps the right part in view when a photo is cropped. Ask for the original files, ideally 4K (3840 pixels on the long side), not copies saved from Messenger or Facebook. The build makes the smaller sizes and never enlarges. Convert HEIC to JPG.
+
+## Step 3: connect the inquiry form
+- **Simplest:** fill in `broker.email`. The visitor's own email app opens with the request written, and they press send.
+- **Better:** a form service that emails the broker, such as Formspree or Web3Forms. The broker makes the account. Put its `https://` address in `inquiries.form_address`, and any public form key it asks for in `extra_fields`. Read the service's current instructions first.
+
+Then test it: send one request from the published site and have the broker confirm it arrived. Do not say the form works before that.
+
+## Step 4: write like a person
+Short, specific and true. Say what a buyer would see or need to know. Avoid "nestled", "stunning", "dream home", "luxury living" and similar filler. Follow the broker's own language, whether English, Filipino or a mix.
+
+## Step 5: check, then show them
+1. Run `build.py`, `check.py`, then `check.py --launch`. Fix everything listed.
+2. Open the home page and every property page at phone and computer widths. Look for cut-off names, badly cropped photos and text that is hard to read over a photo. If you cannot open a browser, say so and ask the broker to look at `website/index.html` on both.
+3. Show the broker each page. Ask them to confirm every price, size and contact detail.
+
+## Step 6: publish
+Upload everything inside `website/` to the broker's own hosting account. Netlify and Cloudflare Pages both accept a folder of files. Ask before publishing. Afterwards, open the public address on a phone, test the form, and tell the broker how to ask you for the next listing.
+
+## Later changes
+New listing, new price or sold: edit `site.json`, add photos, build, check, show, publish again.

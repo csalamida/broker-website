@@ -1,0 +1,8 @@
+<section id="homes-list" class="folio" tabindex="-1" aria-label="Homes in {{s.area.headline}}">
+<div class="folio-head"><h2>Homes</h2><p id="count" class="unseen" aria-live="polite">{{homes|length}} homes</p>
+{% if kinds|length>1 %}<div class="settings" role="group" aria-label="Setting">{% for kind in ['All']+kinds %}<button data-kind="{{kind}}" aria-pressed="{{'true' if loop.first else 'false'}}">{{kind}}</button>{% endfor %}</div>{% endif %}</div>
+<div class="spreads">{% for item in homes %}
+<a class="plate{% if loop.first %} active{% endif %}" data-slot="{{loop.index0 % 6}}" id="row-{{item.slug}}" data-slug="{{item.slug}}" data-setting="{{item.kind}}" href="{{item.slug}}.html">
+{{pic(item.photo,item.photo_description,'folio',item.photo_tall,focus=item.photo_focus)}}
+<div class="caption"><div><h3>{{item.name}}</h3><small>{{item.kind}}, {{rooms(item.bedrooms)}}</small></div><span class="cost">{{item.price}}</span></div></a>
+{% endfor %}</div>{% if s.demo %}<p class="note">Concept homes and prices.</p>{% endif %}</section>

@@ -1,0 +1,15 @@
+{% set h = none %}
+<div id="landing">
+<section class="journey{% if s.opening.style!='walkthrough' %} still{% endif %}" aria-label="{{s.area.headline}}">{% include 'opening.html' %}</section>
+<nav class="rail" aria-label="Explore"><a href="#top" class="word">{{s.site_name|upper}}</a><a href="#homes-list">Homes</a><a href="#broker">{{s.broker.first_name}}</a><button class="book">Book a viewing</button></nav>
+{% if s.area_photo.photo %}<div class="vista drift">{{pic(s.area_photo.photo,s.area_photo.description,'max(112vw, 87svh)')}}</div>{% endif %}
+{% include 'nearby.html' %}
+{% include 'homes.html' %}
+{% if s.inside|length == 2 %}<section id="inside" class="wrap inside"><div><h2>Inside</h2><figure><div class="drift">{{pic(s.inside[0].photo,s.inside[0].description,'(max-width: 760px) 90vw, 50vw')}}</div><figcaption>{{s.inside[0].caption}}</figcaption></figure></div>
+<figure><div class="drift">{{pic(s.inside[1].photo,s.inside[1].description,'(max-width: 760px) 90vw, 60vw')}}</div><figcaption>{{s.inside[1].caption}}</figcaption></figure></section>{% endif %}
+<section class="marine" id="broker"><div class="wrap portrait"><div class="face">{{pic(s.broker.photo,s.broker.name,'(max-width: 760px) 85vw, 42vw')}}</div><div><h2>{{s.broker.name}}</h2><p class="role">{{s.broker.role}}</p>
+{% if signature %}<div class="autograph" aria-hidden="true">{{signature}}</div>{% endif %}
+{% if contacts %}<ul class="contacts">{% if s.broker.prc_licence %}<li>PRC licence {{s.broker.prc_licence}}</li>{% endif %}{% if s.broker.phone %}<li><a href="tel:{{s.broker.phone|replace(' ','')}}">{{s.broker.phone}}</a></li>{% endif %}{% if s.broker.email %}<li><a href="mailto:{{s.broker.email}}">{{s.broker.email}}</a></li>{% endif %}{% if s.broker.messenger %}<li><a href="{{s.broker.messenger}}">Message on Facebook</a></li>{% endif %}</ul>{% endif %}
+<button class="line book">Book a viewing</button></div></div></section>
+<section id="view" class="cta-section marine" aria-label="Viewing">{% if s.closing_photo.photo %}<div class="sunset drift">{{pic(s.closing_photo.photo,s.closing_photo.description,'max(112vw, 77svh)')}}</div>{% endif %}<div class="cta-inner"><h2 class="cta-h2"><button class="book">Book a viewing</button></h2></div></section>
+{% include 'end.html' %}</div>

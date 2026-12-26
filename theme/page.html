@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">{% if s.demo %}<meta name="robots" content="noindex,nofollow">{% endif %}<meta name="theme-color" content="#102e40"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data: file:; connect-src {{connect}}; form-action 'none'; base-uri 'none'">
+<title>{% if home %}{{home.name}}, {% endif %}{{s.site_name}}, {{s.area.headline}}{% if s.demo %} (concept){% endif %}</title><meta name="description" content="{{(home.photo_description if home else s.description)}}">{% if s.site_url %}<meta property="og:title" content="{{home.name if home else s.site_name}}"><meta property="og:image" content="{{s.site_url.rstrip('/')}}/{{share}}">{% endif %}<style>{{style}}</style></head>
+<body id="top" data-initial="{{home.slug if home else ''}}">
+<main id="page">{{body}}</main>
+<dialog id="viewing" aria-labelledby="booking-title"><div class="head"><h2 id="booking-title">Book a viewing</h2><button data-close aria-label="Close viewing form">×</button></div>
+<form autocomplete="off" id="request" method="dialog">
+<p class="note">{% if s.demo %}Concept site. Nothing is sent or booked.{% else %}{{s.inquiries.privacy_note}}{% endif %}</p>
+<label>Home<select id="house" required><option value="">Choose a home</option>{% for item in homes %}<option value="{{item.slug}}">{{item.name}}</option>{% endfor %}</select></label>
+<div class="fields"><label>Preferred date<input id="date" type="date" required></label><label>Time<select id="slot"><option>Morning</option><option>Afternoon</option></select></label></div>
+<label>Name<input maxlength="80" pattern=".*\S.*" id="visitor" required></label><label>Email<input type="email" required id="email" maxlength="180"></label>
+<label>Mobile number (optional)<input type="tel" id="mobile" maxlength="40"></label>
+<button class="solid" type="submit">{{"Preview request" if s.demo else "Send request"}}</button></form>
+<div id="summary" hidden><p id="preview-text"></p><p class="note" id="outcome" role="status">Nothing was sent. No viewing has been booked.</p><button id="edit" class="line">Edit request</button><button data-close class="solid">Done</button></div></dialog>
+<dialog id="zoom" aria-label="Photo viewer"><button data-close aria-label="Close photo">×</button><div id="large"></div><div class="pager"><button id="prev" aria-label="Previous photo">←</button><p id="legend" aria-live="polite"></p><button id="next" aria-label="Next photo">→</button></div></dialog>
+<noscript>Enable JavaScript to book a viewing.</noscript>
+<script>window.setup={{setup|tojson}};window.scenes={{scenes|tojson}};{{script}}</script></body></html>

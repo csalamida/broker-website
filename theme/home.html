@@ -1,0 +1,15 @@
+<article class="property" data-house="{{h.slug}}" id="detail-{{h.slug}}">
+<div class="hero">{{pic(h.photo,h.photo_description,'hero',h.photo_phone or h.photo_tall,True,h.photo_focus)}}
+<div class="propnav"><a class="all" href="index.html#homes-list">← All homes</a>{% if s.demo %}<span>Concept by PageForge</span>{% endif %}</div>
+<div class="heroTitle"><div><h1 tabindex="-1">{{h.name}}</h1><p class="meta"><span>{{h.price}}</span><span>{{h.kind}}</span>{% if h.bedrooms %}<span>{{rooms(h.bedrooms)}}</span>{% endif %}</p></div><button class="book line">Book a viewing</button></div></div>
+{% if h.description or h.facts %}<section class="wrap about" aria-label="About this home">{% if h.description %}<div>{% for para in h.description.split('\n') if para.strip() %}<p>{{para}}</p>{% endfor %}</div>{% endif %}{% if h.facts %}<dl>{% for k,v in h.facts.items() %}<div><dt>{{k}}</dt><dd>{{v}}</dd></div>{% endfor %}</dl>{% endif %}</section>{% endif %}
+{% if plan %}<section class="drawing" aria-label="Floor plan"><div class="plan-head"><h2>Floor plan</h2><p>{{plan.area}} sqm{% if plan.floors|length > 1 %} on {{['two','three'][plan.floors|length-2]}} floors{% endif %}</p></div>
+<div class="levels">{% for f in plan.floors %}<figure class="level" style="--share:{{f.share}}%">{% if plan.floors|length > 1 %}<figcaption>{{f.title}}</figcaption>{% endif %}{{f.svg|safe}}{{f.phone|safe}}<ol class="rooms" start="{{f.rooms[0][0]}}">{% for n,name,size in f.rooms %}<li value="{{n}}"><span>{{name}}</span>{% if size %}<span>{{size}}</span>{% endif %}</li>{% endfor %}</ol></figure>{% endfor %}</div>
+{% if s.demo %}<p class="note">Concept layout, drawn to scale in metres.</p>{% endif %}</section>{% elif h.floor_plan %}<section class="drawing" aria-label="Floor plan"><div class="plan-head"><h2>Floor plan</h2></div><button class="enlarge planphoto" data-label="Floor plan" aria-label="Enlarge: Floor plan">{{pic(h.floor_plan,'Floor plan','94vw')}}</button></section>{% endif %}
+{% if h.gallery %}<section class="wrap gallery" aria-label="Photographs">
+{% for g in h.gallery %}<figure><button class="enlarge" data-label="{{g.caption}}" aria-label="Enlarge: {{g.caption}}">{{pic(g.photo,'','(max-width: 760px) 100vw, 70vw')}}</button><figcaption>{{g.caption}}</figcaption></figure>
+{% endfor %}</section>{% endif %}
+{% include 'nearby.html' %}
+<section class="cta-section marine"><div class="cta-inner"><h2><button class="book">Book a viewing</button></h2></div></section>
+{% if after %}<a class="nextHouse" href="{{after.slug}}.html" data-slug="{{after.slug}}">{{pic(after.photo,'','next',after.photo_tall,focus=after.photo_focus)}}<div><p>Next home</p><h2>{{after.name}}</h2></div></a>{% endif %}
+{% include 'end.html' %}</article>
